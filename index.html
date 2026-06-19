@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texas Hold'em Poker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+    <div class="title-bar">♠ TEXAS HOLD'EM ♥</div>
+
+    <!-- Settings Bar -->
+    <div class="settings-bar">
+      <label for="numBots">Bots:</label>
+      <select id="numBots">
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <label for="botStrength">Bot-Stärke:</label>
+      <select id="botStrength">
+        <option value="weak">Anfänger</option>
+        <option value="medium" selected>Mittel</option>
+        <option value="strong">Stark</option>
+        <option value="expert">Experte</option>
+      </select>
+
+      <label for="blindsLevel">Blinds:</label>
+      <select id="blindsLevel">
+        <option value="low">10 / 20</option>
+        <option value="med" selected>25 / 50</option>
+        <option value="high">50 / 100</option>
+        <option value="turbo">100 / 200</option>
+      </select>
+
+      <span class="strength-desc" id="strengthDesc">Bots spielen solide</span>
+    </div>
+
+    <!-- Poker Table -->
+    <div class="table-wrap">
+      <div class="table-felt"></div>
+      <div class="table-content" id="tableContent">
+
+        <!-- Bot Row (top) -->
+        <div class="bot-row" id="botRow"></div>
+
+        <!-- Community Area -->
+        <div class="community-area">
+          <div class="phase-label" id="phaseLabel">Warte auf Start…</div>
+          <div class="community-cards" id="communityCards"></div>
+          <div class="pot-display" id="potDisplay">Pot: 0</div>
+        </div>
+
+        <!-- Human Player Area -->
+        <div class="player-area" id="playerArea">
+          <div class="idle-msg">Bereit zum Spielen</div>
+        </div>
+
+      </div>
+
+      <!-- Win / Game-Over Overlay -->
+      <div id="messageOverlay" class="message-overlay" style="display:none;"></div>
+    </div>
+
+    <!-- Action Log -->
+    <div class="log-area" id="logArea"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
